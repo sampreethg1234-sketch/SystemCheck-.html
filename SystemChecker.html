@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>System Alert</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: white;
+      text-align: center;
+      padding-top: 80px;
+      transition: background 0.5s;
+    }
+
+    input, button {
+      padding: 12px;
+      font-size: 16px;
+      margin: 5px;
+    }
+
+    #warning {
+      display: none;
+      color: red;
+      margin-top: 30px;
+    }
+
+    #danger {
+      font-size: 80px;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0% { opacity: 1; }
+      50% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    #prank {
+      display: none;
+      color: lime;
+      font-size: 28px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+<div id="start">
+  <h1>System Verification</h1>
+  <input type="text" placeholder="Enter your name">
+  <br>
+  <button onclick="startPrank()">GO</button>
+</div>
+
+<div id="warning">
+  <div id="danger">⚠️</div>
+  <h2>SUSPICIOUS ACTIVITY DETECTED</h2>
+  <p>
+    This is a simulated security alert.<br>
+    Your device is being checked for unusual behaviour.<br><br>
+    <strong>Do NOT leave this page or your phone may get locked.</strong>
+  </p>
+</div>
+
+<div id="prank">
+  😂 THIS IS A PRANK 😂<br>
+  Nothing happened. You’re safe 😄
+</div>
+
+<script>
+  let audioCtx;
+
+  function alarmSound(freq, duration) {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "square";
+    osc.frequency.value = freq;
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    gain.gain.setValueAtTime(0.4, audioCtx.currentTime);
+    osc.start();
+    setTimeout(() => osc.stop(), duration);
+  }
+
+  function startPrank() {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    document.getElementById("start").style.display = "none";
+    document.body.style.background = "#5b0000";
+    document.getElementById("warning").style.display = "block";
+
+    let count = 0;
+    const siren = setInterval(() => {
+      alarmSound(600, 300);
+      alarmSound(400, 300);
+      count++;
+      if (count === 8) clearInterval(siren);
+    }, 700);
+
+    setTimeout(() => {
+      document.body.style.background = "#002b00";
+      document.getElementById("warning").style.display = "none";
+      document.getElementById("prank").style.display = "block";
+      alarmSound(900, 200);
+    }, 12000);
+  }
+</script>
+
+</body>
+</html>
